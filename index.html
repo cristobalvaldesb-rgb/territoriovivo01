@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Territorio Vivo · Regenerar es posible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#0c1f12;--deep:#071209;--leaf:#1a3a22;--green:#2d7a4f;
+  --mint:#4ec98a;--gold:#c9973a;--cream:#f2ead8;--fog:#b8cfc0;
+  --white:#f8f4ee;--text:#e8f0eb;--muted:#7a9e87;--warm:#d4e8d0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--deep);color:var(--text);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:linear-gradient(to bottom,rgba(7,18,9,.95),transparent);backdrop-filter:blur(4px);transition:background .3s,border .3s;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;letter-spacing:2px;color:var(--white);text-decoration:none;}
+.nav-logo span{color:var(--mint);}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--fog);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--mint);}
+@media(max-width:700px){nav{padding:16px 20px;}.nav-links{display:none;}}
+.hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;overflow:hidden;}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+.hero-bg-fallback{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920&q=85');background-size:cover;background-position:center 40%;z-index:-1;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(7,18,9,.85) 0%,rgba(7,18,9,.5) 60%,rgba(12,31,18,.6) 100%);}
+.hero-content{position:relative;z-index:2;padding:0 72px;max-width:860px;animation:fadeUp .9s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--mint);margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--mint);}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,6.5vw,84px);font-weight:300;line-height:1.08;color:var(--white);margin-bottom:28px;}
+.hero h1 em{font-style:italic;color:var(--mint);}
+.hero-sub{font-size:18px;line-height:1.75;color:var(--warm);max-width:580px;margin-bottom:44px;font-weight:300;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;background:var(--mint);color:var(--deep);padding:15px 34px;font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:500;transition:background .2s,transform .2s;}
+.btn-hero:hover{background:var(--gold);transform:translateX(4px);}
+.btn-ghost{font-size:13px;color:var(--fog);letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(184,207,192,.3);padding-bottom:2px;transition:color .2s,border-color .2s;}
+.btn-ghost:hover{color:var(--mint);border-color:var(--mint);}
+.hero-scroll{position:absolute;bottom:36px;left:72px;display:flex;align-items:center;gap:12px;}
+.hero-scroll-line{width:1px;height:52px;background:linear-gradient(to bottom,transparent,var(--mint));animation:scrollAnim 2s ease-in-out infinite;}
+@keyframes scrollAnim{0%,100%{opacity:.3}50%{opacity:1}}
+@media(max-width:700px){.hero-content{padding:0 24px;}.hero-scroll{left:24px;}}
+.feeling{background:var(--leaf);padding:56px 64px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-bottom:1px solid rgba(78,201,138,.15);}
+@media(max-width:800px){.feeling{grid-template-columns:repeat(2,1fr);padding:40px 24px;}}
+.feeling-item{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.feeling-icon{font-size:36px;}
+.feeling-phrase{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:300;font-style:italic;color:var(--white);line-height:1.3;}
+.feeling-note{font-size:12px;color:var(--muted);letter-spacing:.5px;line-height:1.5;}
+section{padding:100px 64px;}
+@media(max-width:700px){section{padding:60px 24px;}}
+.section-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--mint);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.section-label::before{content:'';width:24px;height:1px;background:var(--mint);}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,60px);font-weight:300;line-height:1.1;color:var(--white);margin-bottom:24px;}
+h2 em{font-style:italic;color:var(--mint);}
+.body-text{font-size:16px;line-height:1.85;color:var(--fog);font-weight:300;max-width:640px;}
+.why-matters{background:var(--forest);display:grid;grid-template-columns:1fr 1fr;gap:0;}
+@media(max-width:800px){.why-matters{grid-template-columns:1fr;}}
+.why-img{background-image:url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=900&q=80');background-size:cover;background-position:center;min-height:500px;position:relative;}
+.why-img-caption{position:absolute;bottom:0;left:0;right:0;padding:24px 32px;background:linear-gradient(to top,rgba(7,18,9,.9),transparent);font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--fog);line-height:1.5;}
+.why-text-block{padding:80px 64px;display:flex;flex-direction:column;justify-content:center;}
+@media(max-width:700px){.why-text-block{padding:48px 24px;}}
+.big-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.5vw,40px);font-weight:300;font-style:italic;color:var(--cream);line-height:1.35;margin-bottom:32px;border-left:3px solid var(--mint);padding-left:28px;}
+.facts-list{display:flex;flex-direction:column;gap:20px;margin-top:36px;}
+.fact{display:flex;gap:16px;align-items:flex-start;}
+.fact-dot{width:8px;height:8px;background:var(--mint);border-radius:50%;flex-shrink:0;margin-top:6px;}
+.fact-text{font-size:15px;color:var(--fog);line-height:1.7;}
+.fact-text strong{color:var(--warm);}
+.hope-section{background:var(--deep);text-align:center;}
+.hope-section h2{margin:0 auto 20px;max-width:700px;}
+.hope-lead{font-size:18px;line-height:1.8;color:var(--fog);max-width:640px;margin:0 auto 64px;font-weight:300;}
+.hope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(78,201,138,.08);}
+@media(max-width:900px){.hope-grid{grid-template-columns:1fr;}}
+.hope-card{background:var(--deep);padding:48px 36px;transition:background .3s;position:relative;}
+.hope-card:hover{background:rgba(78,201,138,.05);}
+.hope-emoji{font-size:40px;margin-bottom:20px;}
+.hope-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--white);margin-bottom:14px;line-height:1.2;}
+.hope-text{font-size:14px;color:var(--muted);line-height:1.8;}
+.hope-num{position:absolute;top:20px;right:24px;font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:rgba(78,201,138,.08);line-height:1;}
+.videogallery{background:var(--deep);padding:100px 64px;}
+@media(max-width:700px){.videogallery{padding:60px 24px;}}
+.videogallery-intro{max-width:700px;margin-bottom:60px;}
+.vg-grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:4px;}
+@media(max-width:900px){.vg-grid{grid-template-columns:1fr;}}
+.vg-featured{grid-column:1;grid-row:1/3;position:relative;overflow:hidden;min-height:520px;cursor:pointer;}
+.vg-featured video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+.vg-featured:hover video{transform:scale(1.03);}
+.vg-small{position:relative;overflow:hidden;min-height:256px;cursor:pointer;}
+.vg-small video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+.vg-small:hover video{transform:scale(1.05);}
+.vg-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,18,9,.9) 0%,rgba(7,18,9,.2) 60%,transparent 100%);transition:background .4s;display:flex;align-items:flex-end;padding:28px;}
+.vg-featured:hover .vg-overlay,.vg-small:hover .vg-overlay{background:linear-gradient(to top,rgba(7,18,9,.95) 0%,rgba(7,18,9,.35) 70%,transparent 100%);}
+.vg-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(78,201,138,.2);border:1.5px solid rgba(78,201,138,.6);display:flex;align-items:center;justify-content:center;transition:background .3s,transform .3s;}
+.vg-featured .vg-play{width:72px;height:72px;}
+.vg-featured:hover .vg-play,.vg-small:hover .vg-play{background:rgba(78,201,138,.45);transform:translate(-50%,-50%) scale(1.08);}
+.vg-play svg{fill:var(--white);width:20px;height:20px;margin-left:3px;}
+.vg-featured .vg-play svg{width:26px;height:26px;}
+.vg-info{position:relative;z-index:2;}
+.vg-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--mint);margin-bottom:8px;}
+.vg-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--white);line-height:1.2;}
+.vg-featured .vg-title{font-size:34px;}
+.vg-loc{font-size:12px;color:var(--muted);margin-top:4px;}
+.lightbox{display:none;position:fixed;inset:0;z-index:999;background:rgba(7,18,9,.97);align-items:center;justify-content:center;}
+.lightbox.open{display:flex;}
+.lightbox video{max-width:90vw;max-height:85vh;border-radius:2px;}
+.lightbox-close{position:absolute;top:24px;right:32px;font-size:32px;color:var(--fog);cursor:pointer;transition:color .2s;line-height:1;}
+.lightbox-close:hover{color:var(--mint);}
+.stories-section{background:var(--forest);}
+.stories-intro{max-width:700px;margin-bottom:60px;}
+.stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+@media(max-width:900px){.stories-grid{grid-template-columns:1fr;}}
+.story-card{position:relative;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;cursor:pointer;}
+.story-card .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease;}
+.story-card:hover .bg{transform:scale(1.07);}
+.story-card .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,18,9,.97) 0%,rgba(7,18,9,.5) 55%,rgba(7,18,9,.1) 100%);transition:background .4s;}
+.story-card:hover .ov{background:linear-gradient(to top,rgba(7,18,9,1) 0%,rgba(7,18,9,.65) 65%,rgba(7,18,9,.2) 100%);}
+.story-info{position:relative;z-index:2;padding:32px;}
+.story-ecosystem{display:inline-block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--mint);margin-bottom:14px;border:1px solid rgba(78,201,138,.3);padding:4px 10px;}
+.story-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--white);line-height:1.2;margin-bottom:8px;}
+.story-place{font-size:13px;color:var(--muted);margin-bottom:16px;}
+.story-body{font-size:13px;color:var(--warm);line-height:1.7;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s ease,opacity .5s;}
+.story-card:hover .story-body{max-height:200px;opacity:1;}
+.story-stat{margin-top:20px;padding-top:16px;border-top:1px solid rgba(78,201,138,.2);display:flex;gap:20px;}
+.story-stat-item{text-align:center;}
+.story-stat-val{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--mint);}
+.story-stat-lbl{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.process-section{background:var(--deep);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+@media(max-width:800px){.process-section{grid-template-columns:1fr;gap:40px;}}
+.process-steps{margin-top:48px;}
+.pstep{display:flex;gap:24px;padding:28px 0;border-bottom:1px solid rgba(78,201,138,.1);}
+.pstep-dot{width:36px;height:36px;border-radius:50%;border:1px solid rgba(78,201,138,.4);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;transition:background .3s,border-color .3s;}
+.pstep:hover .pstep-dot{background:rgba(78,201,138,.2);border-color:var(--mint);}
+.pstep-title{font-size:15px;color:var(--white);margin-bottom:6px;font-weight:500;}
+.pstep-text{font-size:13px;color:var(--muted);line-height:1.75;}
+.earth-box{background:var(--leaf);border:1px solid rgba(78,201,138,.2);padding:36px;}
+.earth-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--white);margin-bottom:8px;}
+.earth-sub{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6;}
+.impact-list{display:flex;flex-direction:column;gap:14px;}
+.impact-row{display:flex;align-items:center;gap:14px;}
+.impact-icon{font-size:22px;flex-shrink:0;}
+.impact-label{font-size:14px;color:var(--fog);}
+.impact-label span{display:block;font-size:11px;color:var(--muted);margin-top:2px;}
+.join-section{background:var(--forest);}
+.join-intro{max-width:680px;margin-bottom:60px;}
+.join-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:900px){.join-grid{grid-template-columns:1fr;}}
+.join-card{padding:36px 28px;border:1px solid rgba(78,201,138,.14);background:rgba(255,255,255,.03);transition:border-color .3s,background .3s;position:relative;overflow:hidden;}
+.join-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.join-card:hover{border-color:rgba(78,201,138,.35);background:rgba(78,201,138,.05);}
+.join-card:hover::before{transform:scaleX(1);}
+.join-who{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--mint);margin-bottom:14px;}
+.join-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--white);margin-bottom:12px;line-height:1.2;}
+.join-text{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:20px;}
+.join-benefit{font-size:12px;color:var(--fog);padding:10px 14px;background:rgba(78,201,138,.06);border-left:2px solid rgba(78,201,138,.3);line-height:1.6;}
+.vision{position:relative;padding:140px 48px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.vision-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=1920&q=80');background-size:cover;background-position:center 30%;}
+.vision-ov{position:absolute;inset:0;background:rgba(7,18,9,.82);}
+.vision-inner{position:relative;z-index:2;max-width:780px;}
+.vision-q{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.5vw,52px);font-weight:300;font-style:italic;color:var(--white);line-height:1.3;margin-bottom:28px;}
+.vision-q span{color:var(--mint);}
+.vision-attr{font-size:14px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+.cta-section{background:var(--deep);padding:110px 64px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;border-top:1px solid rgba(78,201,138,.12);}
+@media(max-width:800px){.cta-section{grid-template-columns:1fr;gap:40px;padding:60px 24px;}}
+.cta-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--mint);margin-bottom:16px;}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:300;color:var(--white);line-height:1.15;margin-bottom:20px;}
+.cta-title em{font-style:italic;color:var(--mint);}
+.cta-text{font-size:15px;color:var(--fog);line-height:1.85;margin-bottom:36px;font-weight:300;}
+.cta-buttons{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-p{padding:16px 36px;background:var(--mint);color:var(--deep);font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:500;transition:background .2s,transform .2s;display:inline-block;}
+.btn-p:hover{background:var(--gold);transform:translateY(-2px);}
+.btn-s{padding:16px 36px;border:1px solid rgba(78,201,138,.4);color:var(--mint);font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:500;transition:border-color .2s,transform .2s;display:inline-block;}
+.btn-s:hover{border-color:var(--mint);transform:translateY(-2px);}
+.pledge-box{background:var(--leaf);padding:40px;border:1px solid rgba(78,201,138,.2);}
+.pledge-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--white);margin-bottom:20px;}
+.pledge-items{display:flex;flex-direction:column;gap:16px;}
+.pledge-item{display:flex;gap:14px;align-items:flex-start;}
+.pledge-check{color:var(--mint);font-size:16px;margin-top:1px;flex-shrink:0;}
+.pledge-txt{font-size:14px;color:var(--fog);line-height:1.65;}
+.pledge-txt strong{color:var(--warm);}
+footer{background:var(--deep);padding:44px 64px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(78,201,138,.1);}
+@media(max-width:700px){footer{padding:32px 24px;}}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;letter-spacing:2px;color:var(--white);}
+.footer-logo span{color:var(--mint);}
+.footer-tagline{font-size:12px;color:var(--muted);font-style:italic;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:11px;letter-spacing:1px;color:var(--muted);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--mint);}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.12s;}
+.reveal-delay-2{transition-delay:.24s;}
+.reveal-delay-3{transition-delay:.36s;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Territorio<span>Vivo</span></a>
+  <div class="nav-links">
+    <a href="#porque">¿Por qué?</a>
+    <a href="#videos">Videos</a>
+    <a href="#territorios">Territorios</a>
+    <a href="#unete">Únete</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg">
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920&q=85">
+      <source src="gemini_generated_video_c7b84111.mp4" type="video/mp4">
+    </video>
+    <div class="hero-bg-fallback"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Patagonia · Maule · Tierra del Fuego</div>
+    <h1>La tierra puede<br>sanar.<br><em>Nosotros la<br>ayudamos.</em></h1>
+    <p class="hero-sub">Trabajamos con comunidades, propietarios y ecosistemas para regenerar los territorios más valiosos del planeta, y convertir esa restauración en una realidad financieramente sostenible.</p>
+    <div class="hero-actions">
+      <a class="btn-hero" href="#porque">Descubre cómo <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn-ghost" href="#unete">Quiero participar</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div></div>
+</div>
+
+<div class="feeling">
+  <div class="feeling-item reveal"><div class="feeling-icon">🌱</div><div class="feeling-phrase">Los bosques<br>que protegemos<br>hoy</div><div class="feeling-note">siguen respirando<br>en 100 años</div></div>
+  <div class="feeling-item reveal reveal-delay-1"><div class="feeling-icon">💧</div><div class="feeling-phrase">Los ríos que<br>restauramos<br>hoy</div><div class="feeling-note">alimentan comunidades<br>que aún no nacen</div></div>
+  <div class="feeling-item reveal reveal-delay-2"><div class="feeling-icon">🦅</div><div class="feeling-phrase">Las especies<br>que salvamos<br>hoy</div><div class="feeling-note">completan cadenas<br>que sostienen la vida</div></div>
+  <div class="feeling-item reveal reveal-delay-3"><div class="feeling-icon">🌍</div><div class="feeling-phrase">Las decision
